@@ -15,7 +15,10 @@
     "dev:preview": "npm run preview:content && hexo server",
     "build": "npm run sync && hexo clean && hexo generate",
     "build:preview": "npm run preview:content && hexo clean && hexo generate",
+    "check": "node --check themes/wells-garden/source/js/site.js && npm test && hexo clean && hexo generate",
     "test": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "verify:deployed": "bash tools/verify-deployed-site.sh",
     "publish": "node tools/publish.mjs"
   },
   "dependencies": {
@@ -32,5 +35,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }

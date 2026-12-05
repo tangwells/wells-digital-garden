@@ -23,7 +23,20 @@ npm run dev
 
 ```bash
 npm run build
-npm test
+npm run check
+```
+
+浏览器冒烟测试：
+
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+
+验证已部署站点：
+
+```bash
+PAGE_URL="https://tangwells.github.io/wells-digital-garden/" npm run verify:deployed
 ```
 
 不修改笔记、把全部笔记临时视为已发布的预览：
@@ -38,4 +51,4 @@ npm run build:preview
 npm run publish
 ```
 
-`publish` 会重新扫描 `05_Study/`、构建站点、提交生成结果并推送到 GitHub。GitHub Actions 随后部署 GitHub Pages。
+`publish` 会重新扫描 `05_Study/`、运行检查、提交生成结果并推送到 GitHub。它只暂存 `source/_posts`、两份站点数据和附件；工作区存在其他未提交改动时会拒绝发布。GitHub Actions 随后执行浏览器冒烟测试、部署 GitHub Pages，并验证线上页面。

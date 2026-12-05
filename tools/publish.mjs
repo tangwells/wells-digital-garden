@@ -12,10 +12,42 @@ function run(command, args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+function output(command, args) {
+  const result = spawnSync(command, args, {
+    cwd: root,
+    encoding: "utf8",
+    env: process.env
+  });
+  if (result.status !== 0) process.exit(result.status ?? 1);
+  return result.stdout.trim().split("\n").filter(Boolean);
+}
+
+const publishRoots = ["source/_posts/", "source/images/"];
+const publishFiles = new Set(["source/_data/site.json", "source/site.json"]);
+const isPublishPath = (file) =>
+  publishFiles.has(file) || publishRoots.some((prefix) => file.startsWith(prefix));
+const dirtyPaths = [
+  ...output("git", ["diff", "--name-only"]),
+  ...output("git", ["diff", "--cached", "--name-only"]),
+  ...output("git", ["ls-files", "--others", "--exclude-standard"])
+];
+const unexpectedPaths = [...new Set(dirtyPaths)].filter((file) => !isPublishPath(file));
+if (unexpectedPaths.length) {
+  console.error("Refusing to publish with non-publish changes in the worktree:");
+  for (const file of unexpectedPaths) console.error(`  ${file}`);
+  process.exit(1);
+}
+
 run("npm", ["run", "sync"]);
-run("npx", ["hexo", "clean"]);
-run("npx", ["hexo", "generate"]);
-run("git", ["add", "--all"]);
+run("npm", ["run", "check"]);
+run("git", [
+  "add",
+  "--",
+  "source/_posts",
+  "source/_data/site.json",
+  "source/site.json",
+  "source/images"
+]);
 
 const diff = spawnSync("git", ["diff", "--cached", "--quiet"], { cwd: root });
 if (diff.status === 0) {

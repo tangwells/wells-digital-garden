@@ -139,7 +139,7 @@ for (const post of posts) {
   fs.writeFileSync(path.join(postsDir, `${post.id}.md`), output);
 }
 
-const payload = createSitePayload({ records: allRecords, posts, includeAll });
+const payload = createSitePayload({ posts, includeAll });
 fs.writeFileSync(path.join(dataDir, "site.json"), `${JSON.stringify(payload, null, 2)}\n`);
 fs.writeFileSync(path.join(projectRoot, "source", "site.json"), `${JSON.stringify(payload, null, 2)}\n`);
 

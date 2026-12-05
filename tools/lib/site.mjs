@@ -360,10 +360,9 @@ export function readRecords(vaultRoot, sourceDir) {
     .sort((a, b) => a.id.localeCompare(b.id, "zh-CN"));
 }
 
-export function createSitePayload({ records, posts, includeAll }) {
+export function createSitePayload({ posts, includeAll }) {
   const { edges, backlinks } = buildRelationshipData(posts);
   return {
-    generatedAt: new Date().toISOString(),
     includeAll,
     navigation: buildNavigation(posts),
     posts: posts.map((post) => ({
