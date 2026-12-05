@@ -381,27 +381,29 @@
 
   function initGraph() {
     const svg = document.querySelector("#graph-svg");
-    if (!svg) return;
-    const empty = document.querySelector(".graph-empty");
-    mountedGraph = new ForceGraph(svg);
-    const count = mountedGraph.setMode("local");
-    if (empty) empty.hidden = count > 1;
-    document.querySelectorAll(".graph-mode[data-graph-mode]").forEach((button) => {
-      button.addEventListener("click", () => {
-        graphMode = button.dataset.graphMode;
-        document.querySelectorAll(".graph-mode[data-graph-mode]").forEach((item) => {
-          item.classList.toggle("active", item === button);
+    if (svg) {
+      const empty = document.querySelector(".graph-empty");
+      mountedGraph = new ForceGraph(svg);
+      const count = mountedGraph.setMode("local");
+      if (empty) empty.hidden = count > 1;
+      document.querySelectorAll(".graph-mode[data-graph-mode]").forEach((button) => {
+        button.addEventListener("click", () => {
+          graphMode = button.dataset.graphMode;
+          document.querySelectorAll(".graph-mode[data-graph-mode]").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+          const total = mountedGraph.setMode(graphMode);
+          if (empty) empty.hidden = total > 1;
+          document.querySelector("#graph-title").textContent =
+            graphMode === "global" ? "全站图谱" : "关联笔记";
         });
-        const total = mountedGraph.setMode(graphMode);
-        if (empty) empty.hidden = total > 1;
-        document.querySelector("#graph-title").textContent =
-          graphMode === "global" ? "全站图谱" : "关联笔记";
       });
-    });
-    window.addEventListener("resize", () => mountedGraph?.setMode(graphMode));
+      window.addEventListener("resize", () => mountedGraph?.setMode(graphMode));
+    }
 
     const modal = document.querySelector("#graph-modal");
     const modalSvg = document.querySelector("#graph-modal-svg");
+    if (!modal || !modalSvg) return;
     const open = () => {
       modal.hidden = false;
       document.body.style.overflow = "hidden";
