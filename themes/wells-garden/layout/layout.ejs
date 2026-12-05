@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f3e9">
     <title><%= page.title ? `${page.title} · ` : "" %><%= config.title %></title>
     <meta name="description" content="<%= page.description || config.description %>">
-    <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
+    <link rel="stylesheet" href="<%- url_for('/css/style.css') %>?v=<%= asset_version('css/style.css') %>">
   </head>
   <body class="<%= page.layout === 'post' ? 'page-post' : 'page-home' %>">
     <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -167,6 +167,6 @@
       window.WELLS_GARDEN_BASE = "<%- url_for('/') %>";
       window.WELLS_GARDEN_CURRENT = <%- JSON.stringify(page.source_id || null) %>;
     </script>
-    <script src="<%- url_for('/js/site.js') %>" defer></script>
+    <script src="<%- url_for('/js/site.js') %>?v=<%= asset_version('js/site.js') %>" defer></script>
   </body>
 </html>
