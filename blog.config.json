@@ -1,0 +1,11 @@
+{
+  "vaultRoot": "/Users/twells/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian",
+  "sourceDir": "05_Study",
+  "title": "Lingmu Study",
+  "description": "持续生长、相互连通的学习笔记",
+  "author": "唐文景",
+  "siteUrl": "https://tangwells.github.io/lingmu-study",
+  "siteRoot": "/lingmu-study/",
+  "repository": "tangwells/lingmu-study",
+  "branch": "main"
+}

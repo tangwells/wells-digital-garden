@@ -1,0 +1,75 @@
+title: Lingmu Study
+subtitle: 持续生长、相互连通的学习笔记
+description: 持续生长、相互连通的学习笔记
+theme: lingmu
+keywords:
+  - 学习
+  - 知识管理
+  - Lingmu Study
+author: 唐文景
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://tangwells.github.io/lingmu-study
+root: /lingmu-study/
+permalink: :source_id/
+permalink_defaults:
+  source_id: :title
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+  - site.json
+
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: []
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: "  "
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+  preprocess: true
+  line_number: true
+  tab_replace: ""
+
+index_generator:
+  path: ""
+  per_page: 0
+  order_by: -date
+
+archive_generator:
+  enabled: false
+tag_generator:
+  enabled: false
+category_generator:
+  enabled: false
+
+marked:
+  gfm: true
+  breaks: false
+  pedantic: false
+  modifyAnchors: 1
+  autolink: true
+
+deploy:
+  type: ""

@@ -1,0 +1,36 @@
+{
+  "name": "lingmu-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The public Hexo view of the Lingmu Study notes in Obsidian.",
+  "hexo": {
+    "version": "7.3.0"
+  },
+  "scripts": {
+    "sync": "node tools/export-notes.mjs",
+    "preview:content": "node tools/export-notes.mjs --all",
+    "clean": "hexo clean",
+    "dev": "npm run sync && hexo server",
+    "dev:preview": "npm run preview:content && hexo server",
+    "build": "npm run sync && hexo clean && hexo generate",
+    "build:preview": "npm run preview:content && hexo clean && hexo generate",
+    "test": "node --test tests/*.test.mjs",
+    "publish": "node tools/publish.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "hexo": "^7.3.0",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.0",
+    "hexo-server": "^3.0.0",
+    "js-yaml": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

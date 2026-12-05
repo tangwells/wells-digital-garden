@@ -1,0 +1,50 @@
+<%
+  const backlinks = site.data.site.backlinks[page.source_id] || [];
+  const postTags = page.tags && page.tags.toArray
+    ? page.tags.toArray().map((tag) => tag.name)
+    : [];
+  const created = page.date.format ? page.date.format("YYYY-MM-DD") : page.date;
+  const updated = page.updated && page.updated.format ? page.updated.format("YYYY-MM-DD") : page.updated;
+%>
+<article class="note-article">
+  <header class="article-header">
+    <div class="article-kicker">
+      <a href="<%- url_for('/') %>">Lingmu Study</a>
+      <span>/</span>
+      <span><%= page.source_id %></span>
+    </div>
+    <h1><%= page.title %></h1>
+    <div class="article-meta">
+      <span>创建 <time datetime="<%= created %>"><%= created %></time></span>
+      <span>更新 <time datetime="<%= updated %>"><%= updated %></time></span>
+      <% if (postTags.length) { %>
+        <span class="article-tags">
+          <% postTags.forEach((tag) => { %><b><%= tag %></b><% }) %>
+        </span>
+      <% } %>
+    </div>
+  </header>
+
+  <div class="article-content" id="article-content">
+    <%- page.content %>
+  </div>
+
+  <footer class="article-footer">
+    <section class="backlinks">
+      <h2>链接到这里</h2>
+      <% if (backlinks.length) { %>
+        <ul>
+          <% backlinks.forEach((link) => { %>
+            <li><a href="<%- link.url %>"><%= link.title %></a></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>还没有其他公开笔记链接到这里。</p>
+      <% } %>
+    </section>
+    <div class="footer-navigation">
+      <a href="<%- url_for('/') %>">← 返回全部笔记</a>
+      <span>笔记编号 <code><%= page.source_id %></code></span>
+    </div>
+  </footer>
+</article>

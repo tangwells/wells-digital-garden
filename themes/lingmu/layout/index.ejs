@@ -1,0 +1,32 @@
+<%
+  const posts = site.posts.sort("date", -1).toArray();
+%>
+<section class="home-intro">
+  <div class="home-title-row">
+    <h1>Lingmu Study</h1>
+    <p><%= posts.length %> 篇笔记，<%= site.data.site.edges.length %> 条双链关系</p>
+  </div>
+  <p class="home-summary">持续生长的学习花园。沿着双链、目录与关系图谱，在概念之间自由漫游。</p>
+  <button class="graph-mode" type="button" data-open-global>打开全站图谱 →</button>
+</section>
+
+<section class="note-index" aria-labelledby="index-title">
+  <div class="section-heading">
+    <h2 id="index-title">最近更新</h2>
+  </div>
+  <div class="note-grid">
+    <% posts.forEach((post) => { %>
+      <article class="note-card">
+        <a class="card-link" href="<%- url_for(post.path) %>">
+          <time datetime="<%= (post.updated || post.date).format('YYYY-MM-DD') %>"><%= (post.updated || post.date).format("YYYY-MM-DD") %></time>
+          <h3><%= post.title %></h3>
+          <p><%= post.description || "" %></p>
+          <div class="card-footer">
+            <span class="note-id"><%= post.source_id %></span>
+            <span class="read-link">阅读 <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
