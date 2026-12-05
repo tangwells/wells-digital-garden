@@ -47,6 +47,8 @@ function findVaultFile(rawTarget, sourceDir) {
     path.resolve(config.vaultRoot, cleaned),
     path.resolve(path.dirname(sourceDir), cleaned),
     path.resolve(config.vaultRoot, config.sourceDir, cleaned),
+    path.resolve(config.vaultRoot, "01_附件", "image", cleaned),
+    path.resolve(config.vaultRoot, "01_附件", cleaned),
     path.resolve(config.vaultRoot, "99_attachments", cleaned),
     path.resolve(config.vaultRoot, "attachments", cleaned)
   ];
