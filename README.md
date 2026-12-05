@@ -1,4 +1,4 @@
-# Lingmu Study
+# Wells' digital garden
 
 这是 Obsidian `05_Study/` 笔记的公开 Hexo 视图。仓库不复制整个库，只保存通过发布门槛导出的内容。
 

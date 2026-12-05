@@ -39,11 +39,11 @@ test("rewrites published links and drops unpublished targets to text", () => {
     sourceDir: "S26Q4_002.md",
     publishedIds: new Set(["S26Q4_001", "S26Q4_002"]),
     targetIndex: buildTargetIndex(records),
-    siteRoot: "/lingmu-study/"
+    siteRoot: "/wells-digital-garden/"
   });
   assert.match(
     transformed,
-    new RegExp(`\\[模型缓解\\]\\(/lingmu-study/S26Q4_001/#${headingSlug("缓解过拟合")}\\)`)
+    new RegExp(`\\[模型缓解\\]\\(/wells-digital-garden/S26Q4_001/#${headingSlug("缓解过拟合")}\\)`)
   );
   assert.match(transformed, /未发布/);
   assert.doesNotMatch(transformed, /S25Q1_099/);
@@ -56,7 +56,7 @@ test("removes MarginNote entry blocks but retains footnote labels", () => {
     sourceDir: "S26Q4_001.md",
     publishedIds: new Set(["S26Q4_001"]),
     targetIndex: new Map([["S26Q4_001", "S26Q4_001"]]),
-    siteRoot: "/lingmu-study/"
+    siteRoot: "/wells-digital-garden/"
   });
   assert.doesNotMatch(transformed, /MarginNote 入口/);
   assert.doesNotMatch(transformed, /marginnote4app/);
@@ -71,7 +71,7 @@ test("demotes additional H1 headings for the table of contents", () => {
     sourceDir: "S25Q1_001.md",
     publishedIds: new Set(["S25Q1_001"]),
     targetIndex: new Map([["S25Q1_001", "S25Q1_001"]]),
-    siteRoot: "/lingmu-study/"
+    siteRoot: "/wells-digital-garden/"
   });
   assert.match(transformed, /^## 第一节/m);
   assert.match(transformed, /^## 小节/m);

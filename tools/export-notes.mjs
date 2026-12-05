@@ -143,6 +143,6 @@ fs.writeFileSync(path.join(projectRoot, "source", "site.json"), `${JSON.stringif
 
 const unpublished = allRecords.length - selected.length;
 console.log(
-  `Exported ${posts.length} Lingmu Study notes${includeAll ? " (preview all)" : ""}; ` +
+  `Exported ${posts.length} Wells' digital garden notes${includeAll ? " (preview all)" : ""}; ` +
     `${unpublished} unpublished note${unpublished === 1 ? "" : "s"} skipped.`
 );

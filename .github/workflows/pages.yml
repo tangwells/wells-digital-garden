@@ -1,4 +1,4 @@
-name: Deploy Lingmu Study
+name: Deploy Wells' digital garden
 
 on:
   push:

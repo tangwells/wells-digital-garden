@@ -24,5 +24,5 @@ if (diff.status === 0) {
 }
 
 const stamp = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-run("git", ["commit", "-m", `publish: sync Lingmu Study ${stamp}`]);
+run("git", ["commit", "-m", `publish: sync Wells' digital garden ${stamp}`]);
 run("git", ["push", "origin", "HEAD"]);

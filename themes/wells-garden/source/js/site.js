@@ -1,6 +1,6 @@
 (() => {
-  const base = window.LINGMU_BASE || "/";
-  const currentId = window.LINGMU_CURRENT;
+  const base = window.WELLS_GARDEN_BASE || "/";
+  const currentId = window.WELLS_GARDEN_CURRENT;
   let data = null;
   let mountedGraph = null;
   let modalGraph = null;

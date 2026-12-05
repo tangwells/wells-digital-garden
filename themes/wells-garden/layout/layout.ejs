@@ -12,10 +12,10 @@
     <div class="reading-progress" aria-hidden="true"><span></span></div>
     <header class="site-header">
       <button class="icon-button mobile-only" id="open-left" type="button" aria-label="打开笔记导航" aria-controls="left-sidebar">☰</button>
-      <a class="brand" href="<%- url_for('/') %>" aria-label="Lingmu Study 首页">
+      <a class="brand" href="<%- url_for('/') %>" aria-label="Wells' digital garden 首页">
         <span class="brand-mark">L</span>
         <span>
-          <strong>Lingmu Study</strong>
+          <strong>Wells' digital garden</strong>
           <small>持续生长的学习花园</small>
         </span>
       </a>
@@ -133,8 +133,8 @@
     </div>
 
     <script>
-      window.LINGMU_BASE = "<%- url_for('/') %>";
-      window.LINGMU_CURRENT = <%- JSON.stringify(page.source_id || null) %>;
+      window.WELLS_GARDEN_BASE = "<%- url_for('/') %>";
+      window.WELLS_GARDEN_CURRENT = <%- JSON.stringify(page.source_id || null) %>;
     </script>
     <script src="<%- url_for('/js/site.js') %>" defer></script>
   </body>

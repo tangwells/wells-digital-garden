@@ -1,9 +1,9 @@
 {
-  "name": "lingmu-study",
+  "name": "wells-digital-garden",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "The public Hexo view of the Lingmu Study notes in Obsidian.",
+  "description": "The public Hexo view of the Wells' digital garden notes in Obsidian.",
   "hexo": {
     "version": "7.3.0"
   },

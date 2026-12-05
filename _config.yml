@@ -1,16 +1,16 @@
-title: Lingmu Study
+title: "Wells' digital garden"
 subtitle: 持续生长、相互连通的学习笔记
 description: 持续生长、相互连通的学习笔记
-theme: lingmu
+theme: wells-garden
 keywords:
   - 学习
   - 知识管理
-  - Lingmu Study
+  - Wells' digital garden
 author: 唐文景
 language: zh-CN
 timezone: Asia/Shanghai
-url: https://tangwells.github.io/lingmu-study
-root: /lingmu-study/
+url: https://tangwells.github.io/wells-digital-garden
+root: /wells-digital-garden/
 permalink: :source_id/
 permalink_defaults:
   source_id: :title
