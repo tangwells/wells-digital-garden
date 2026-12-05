@@ -4,7 +4,6 @@
   let data = null;
   let mountedGraph = null;
   let modalGraph = null;
-  let graphMode = "local";
 
   const escapeHtml = (value) =>
     String(value ?? "")
@@ -386,37 +385,27 @@
       mountedGraph = new ForceGraph(svg);
       const count = mountedGraph.setMode("local");
       if (empty) empty.hidden = count > 1;
-      document.querySelectorAll(".graph-mode[data-graph-mode]").forEach((button) => {
-        button.addEventListener("click", () => {
-          graphMode = button.dataset.graphMode;
-          document.querySelectorAll(".graph-mode[data-graph-mode]").forEach((item) => {
-            item.classList.toggle("active", item === button);
-          });
-          const total = mountedGraph.setMode(graphMode);
-          if (empty) empty.hidden = total > 1;
-          document.querySelector("#graph-title").textContent =
-            graphMode === "global" ? "全站图谱" : "关联笔记";
-        });
-      });
-      window.addEventListener("resize", () => mountedGraph?.setMode(graphMode));
+      window.addEventListener("resize", () => mountedGraph?.setMode("local"));
     }
 
     const modal = document.querySelector("#graph-modal");
     const modalSvg = document.querySelector("#graph-modal-svg");
-    if (!modal || !modalSvg) return;
-    const open = () => {
+    const modalTitle = document.querySelector("#graph-modal-title");
+    if (!modal || !modalSvg || !modalTitle) return;
+    const open = (mode) => {
+      modalTitle.textContent = mode === "global" ? "全站关系图谱" : "关联笔记";
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       if (!modalGraph) modalGraph = new ForceGraph(modalSvg);
-      window.requestAnimationFrame(() => modalGraph.setMode("global"));
+      window.requestAnimationFrame(() => modalGraph.setMode(mode));
     };
     const close = () => {
       modal.hidden = true;
       document.body.style.overflow = "";
     };
-    document.querySelector("#expand-graph")?.addEventListener("click", open);
+    document.querySelector("#expand-graph")?.addEventListener("click", () => open("local"));
     document.querySelectorAll("[data-open-global]").forEach((button) =>
-      button.addEventListener("click", open)
+      button.addEventListener("click", () => open("global"))
     );
     document.querySelector("#close-graph")?.addEventListener("click", close);
     modal?.addEventListener("click", (event) => {

@@ -124,8 +124,6 @@
                 <div class="graph-empty" hidden>还没有与这篇笔记相连的公开笔记。</div>
               </div>
               <div class="graph-controls">
-                <button class="graph-mode active" type="button" data-graph-mode="local">当前</button>
-                <button class="graph-mode" type="button" data-graph-mode="global">全站</button>
                 <span class="graph-legend"><i></i>点击节点打开</span>
               </div>
             </section>
@@ -152,13 +150,13 @@
     </div>
 
     <button class="drawer-scrim" id="drawer-scrim" type="button" aria-label="关闭侧栏" hidden></button>
-    <div class="graph-modal" id="graph-modal" hidden aria-modal="true" role="dialog" aria-label="全站关系图谱">
+    <div class="graph-modal" id="graph-modal" hidden aria-modal="true" role="dialog" aria-labelledby="graph-modal-title">
       <div class="graph-modal-card">
         <div class="panel-heading">
-          <h2>全站关系图谱</h2>
+          <h2 id="graph-modal-title">关系图谱</h2>
           <button class="icon-button" id="close-graph" type="button" aria-label="关闭图谱">×</button>
         </div>
-        <svg id="graph-modal-svg" role="img" aria-label="全站关系图谱"></svg>
+        <svg id="graph-modal-svg" role="img" aria-labelledby="graph-modal-title"></svg>
         <p class="graph-hint">拖动可平移，滚轮可缩放，点击节点进入笔记。</p>
       </div>
     </div>

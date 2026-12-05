@@ -1021,7 +1021,7 @@ kbd {
 }
 
 .graph-mode:hover,
-.graph-mode.active {
+.graph-mode:focus-visible {
   color: var(--surface-solid);
   border-color: var(--ink);
   background: var(--ink);
@@ -1031,7 +1031,6 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-left: auto;
   color: var(--ink-faint);
   font-size: 13px;
 }
