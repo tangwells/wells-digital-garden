@@ -1,5 +1,4 @@
 <%
-  const backlinks = site.data.site.backlinks[page.source_id] || [];
   const postTags = page.tags && page.tags.toArray
     ? page.tags.toArray().map((tag) => tag.name)
     : [];
@@ -30,18 +29,6 @@
   </div>
 
   <footer class="article-footer">
-    <section class="backlinks">
-      <h2>链接到这里</h2>
-      <% if (backlinks.length) { %>
-        <ul>
-          <% backlinks.forEach((link) => { %>
-            <li><a href="<%- link.url %>"><%= link.title %></a></li>
-          <% }) %>
-        </ul>
-      <% } else { %>
-        <p>还没有其他公开笔记链接到这里。</p>
-      <% } %>
-    </section>
     <div class="footer-navigation">
       <a href="<%- url_for('/') %>">← 返回全部笔记</a>
       <span>笔记编号 <code><%= page.source_id %></code></span>

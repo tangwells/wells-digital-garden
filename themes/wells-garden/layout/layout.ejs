@@ -28,6 +28,31 @@
     <div class="page-shell">
       <aside class="sidebar sidebar-left" id="left-sidebar" aria-label="笔记导航">
         <div class="sidebar-inner">
+          <% if (is_home()) { %>
+            <section class="personal-profile" aria-labelledby="profile-title">
+              <h2 id="profile-title">个人简介</h2>
+              <p class="profile-lead">辛苦搬砖的工业工程师一枚</p>
+              <dl class="profile-details">
+                <div class="profile-detail">
+                  <dt>毕业院校</dt>
+                  <dd>西安交通大学</dd>
+                </div>
+                <div class="profile-detail">
+                  <dt>专业</dt>
+                  <dd>工业工程</dd>
+                </div>
+                <div class="profile-detail">
+                  <dt>邮箱</dt>
+                  <dd><a href="mailto:425947511@qq.com">425947511@qq.com</a></dd>
+                </div>
+                <div class="profile-detail">
+                  <dt>QQ</dt>
+                  <dd>425947511</dd>
+                </div>
+              </dl>
+            </section>
+          <% } %>
+
           <div class="search-box">
             <label for="site-search">搜索已发布笔记</label>
             <div class="search-input-wrap">
@@ -77,7 +102,6 @@
 
           <footer class="sidebar-footer">
             <span><%= site.data.site.posts.length %> 篇公开笔记</span>
-            <span>以 <code>publish: true</code> 为发布门槛</span>
           </footer>
         </div>
       </aside>
@@ -88,6 +112,7 @@
 
       <aside class="sidebar sidebar-right" id="right-sidebar" aria-label="阅读工具">
         <div class="sidebar-inner">
+          <% const backlinks = (page.layout === "post" && site.data.site.backlinks[page.source_id]) || []; %>
           <% if (page.layout === 'post') { %>
             <section class="graph-panel">
               <div class="panel-heading">
@@ -105,10 +130,16 @@
               </div>
             </section>
 
-            <section class="toc-panel">
-              <h2>本页目录</h2>
-              <nav id="page-toc" aria-label="本页目录"></nav>
-            </section>
+            <% if (backlinks.length) { %>
+              <section class="backlinks-panel" aria-labelledby="backlinks-title">
+                <h2 id="backlinks-title">反向链接</h2>
+                <ul>
+                  <% backlinks.forEach((link) => { %>
+                    <li><a href="<%- link.url %>"><%= link.title %></a></li>
+                  <% }) %>
+                </ul>
+              </section>
+            <% } %>
           <% } else { %>
             <section class="toc-panel home-panel">
               <h2>关于这里</h2>
@@ -128,7 +159,7 @@
           <button class="icon-button" id="close-graph" type="button" aria-label="关闭图谱">×</button>
         </div>
         <svg id="graph-modal-svg" role="img" aria-label="全站关系图谱"></svg>
-        <p class="graph-hint">只显示带 <code>publish: true</code> 的笔记；拖动可平移，滚轮可缩放，点击节点进入笔记。</p>
+        <p class="graph-hint">拖动可平移，滚轮可缩放，点击节点进入笔记。</p>
       </div>
     </div>
 

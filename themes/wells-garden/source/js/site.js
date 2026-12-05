@@ -141,42 +141,9 @@
     return headings;
   }
 
-  function initToc() {
-    const toc = document.querySelector("#page-toc");
+  function initArticleAnchors() {
     const headings = ensureHeadingIds();
-    if (!toc) return;
-    if (!headings.length) {
-      toc.innerHTML = '<p class="toc-empty">正文没有二至四级标题。</p>';
-      return;
-    }
-    toc.innerHTML = headings
-      .map(
-        (heading) =>
-          `<a class="level-${heading.tagName.slice(1)}" href="#${encodeURIComponent(heading.id)}">${escapeHtml(
-            heading.textContent
-          )}</a>`
-      )
-      .join("");
-
-    const links = new Map(
-      [...toc.querySelectorAll("a")].map((link) => [decodeURIComponent(link.hash.slice(1)), link])
-    );
-    const setActive = (id) => {
-      for (const link of links.values()) link.classList.remove("active");
-      links.get(id)?.classList.add("active");
-    };
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible[0]) setActive(visible[0].target.id);
-        },
-        { rootMargin: "-16% 0px -68% 0px", threshold: [0, 1] }
-      );
-      headings.forEach((heading) => observer.observe(heading));
-    }
+    if (!headings.length) return;
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
       window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
@@ -352,8 +319,6 @@
         line.setAttribute("y2", link.target.y);
         this.linksLayer.append(line);
       }
-      const showLabel = (node) =>
-        this.width > 500 || this.nodes.length <= 12 || node.id === centerId || node.degree >= 3;
       for (const node of this.nodes) {
         const group = document.createElementNS(ns, "g");
         group.setAttribute(
@@ -368,17 +333,13 @@
         const circle = document.createElementNS(ns, "circle");
         circle.setAttribute("r", node.id === centerId ? 7 : 4.5 + Math.min(3, node.degree * 0.5));
         circle.setAttribute("fill", node.id === centerId ? "#a54c2d" : "#8a9b86");
-        const title = document.createElementNS(ns, "title");
-        title.textContent = `${node.title} · ${node.id}`;
-        group.append(circle, title);
-        if (showLabel(node)) {
-          const text = document.createElementNS(ns, "text");
-          text.setAttribute("x", 8);
-          text.setAttribute("y", 2);
-          text.textContent =
-            node.title.length > 13 ? `${node.title.slice(0, 13)}…` : node.title;
-          group.append(text);
-        }
+        const label = document.createElementNS(ns, "text");
+        label.setAttribute("class", "graph-label");
+        label.setAttribute("x", 8);
+        label.setAttribute("y", 2);
+        label.textContent =
+          node.title.length > 13 ? `${node.title.slice(0, 13)}…` : node.title;
+        group.append(circle, label);
         group.addEventListener("click", () => {
           window.location.href = node.url;
         });
@@ -474,7 +435,7 @@
       return;
     }
     initSearch(closeDrawer);
-    initToc();
+    initArticleAnchors();
     initGraph();
   }
 

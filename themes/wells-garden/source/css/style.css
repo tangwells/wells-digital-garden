@@ -198,12 +198,88 @@ kbd {
   padding: 28px 24px 48px;
 }
 
+.personal-profile {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 19px 17px 17px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(255, 253, 247, 0.94), rgba(238, 232, 219, 0.52));
+  box-shadow: 0 10px 28px rgba(72, 58, 39, 0.055);
+}
+
+.personal-profile::before {
+  position: absolute;
+  top: 0;
+  left: 17px;
+  width: 38px;
+  height: 3px;
+  content: "";
+  background: var(--accent);
+}
+
+.personal-profile h2 {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.profile-lead {
+  margin: 9px 0 15px;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.profile-details {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-detail {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.profile-detail dt {
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-detail dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.profile-detail a {
+  color: var(--accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.profile-detail a:hover {
+  border-bottom-color: var(--accent);
+}
+
 .search-box > label,
 .nav-group > h2,
 .toc-panel h2,
 .graph-panel h2,
 .section-heading h2,
-.backlinks h2 {
+.backlinks-panel h2 {
   margin: 0;
   font-family: var(--serif);
   font-weight: 600;
@@ -548,7 +624,6 @@ kbd {
 
 .article-header {
   padding-bottom: 34px;
-  border-bottom: 1px solid var(--line);
 }
 
 .article-kicker {
@@ -806,33 +881,6 @@ kbd {
   border-top: 1px solid var(--line);
 }
 
-.backlinks h2 {
-  font-size: 23px;
-}
-
-.backlinks ul {
-  margin: 17px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.backlinks li {
-  border-top: 1px solid var(--line);
-}
-
-.backlinks li a {
-  display: block;
-  padding: 10px 4px;
-  color: var(--accent);
-  font-family: var(--serif);
-  font-size: 15px;
-}
-
-.backlinks p {
-  color: var(--ink-faint);
-  font-size: 12px;
-}
-
 .footer-navigation {
   display: flex;
   justify-content: space-between;
@@ -865,7 +913,8 @@ kbd {
 }
 
 .graph-panel h2,
-.toc-panel h2 {
+.toc-panel h2,
+.backlinks-panel h2 {
   font-size: 20px;
 }
 
@@ -904,6 +953,21 @@ kbd {
   fill: var(--ink);
   font-family: var(--sans);
   font-size: 10px;
+}
+
+.graph-frame .graph-node .graph-label,
+.graph-modal-card .graph-node .graph-label {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.graph-frame .graph-node:hover .graph-label,
+.graph-frame .graph-node:focus-visible .graph-label,
+.graph-modal-card .graph-node:hover .graph-label,
+.graph-modal-card .graph-node:focus-visible .graph-label {
+  visibility: visible;
+  opacity: 1;
 }
 
 .graph-frame .graph-node circle,
@@ -979,49 +1043,31 @@ kbd {
   background: var(--accent);
 }
 
-#page-toc {
-  margin-top: 14px;
+.backlinks-panel {
+  padding-top: 26px;
 }
 
-#page-toc a {
-  position: relative;
+.backlinks-panel ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.backlinks-panel li {
+  border-top: 1px solid var(--line);
+}
+
+.backlinks-panel li a {
   display: block;
-  padding: 4px 0 4px 12px;
-  color: var(--ink-faint);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-#page-toc a::before {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  width: 1px;
-  content: "";
-  background: var(--line);
-}
-
-#page-toc a.level-3 {
-  padding-left: 23px;
-}
-
-#page-toc a.level-4 {
-  padding-left: 34px;
-}
-
-#page-toc a:hover,
-#page-toc a.active {
+  padding: 10px 2px;
   color: var(--accent);
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-#page-toc a.active::before {
-  background: var(--accent);
-}
-
-.toc-empty {
-  color: var(--ink-faint);
-  font-size: 13px;
+.backlinks-panel li a:hover {
+  color: var(--ink);
 }
 
 .home-panel p {
