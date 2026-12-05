@@ -28,7 +28,7 @@
     <div class="page-shell">
       <aside class="sidebar sidebar-left" id="left-sidebar" aria-label="笔记导航">
         <div class="sidebar-inner">
-          <% if (is_home()) { %>
+          <% if (is_home() || page.layout === "post") { %>
             <section class="personal-profile" aria-labelledby="profile-title">
               <h2 id="profile-title">个人简介</h2>
               <p class="profile-lead">辛苦搬砖的工业工程师一枚</p>
@@ -68,7 +68,7 @@
             <section class="nav-group">
               <h2>领域</h2>
               <% nav.domains.forEach((group) => { %>
-                <details open>
+                <details data-nav-group="domain:<%= group.name %>">
                   <summary><span><%= group.name %></span><small><%= group.posts.length %></small></summary>
                   <ul>
                     <% group.posts.forEach((post) => { %>
@@ -84,7 +84,7 @@
             <section class="nav-group">
               <h2>项目</h2>
               <% nav.projects.forEach((group) => { %>
-                <details open>
+                <details data-nav-group="project:<%= group.name %>">
                   <summary><span><%= group.name %></span><small><%= group.posts.length %></small></summary>
                   <ul>
                     <% group.posts.forEach((post) => { %>

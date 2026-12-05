@@ -1,6 +1,7 @@
 (() => {
   const base = window.WELLS_GARDEN_BASE || "/";
   const currentId = window.WELLS_GARDEN_CURRENT;
+  const navigationStateKey = "wells-garden:navigation:v1";
   let data = null;
   let mountedGraph = null;
   let modalGraph = null;
@@ -114,6 +115,31 @@
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".search-box")) results.hidden = true;
     });
+  }
+
+  function initNavigationState() {
+    const groups = [...document.querySelectorAll("[data-nav-group]")];
+    if (!groups.length) return;
+    let state = {};
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(navigationStateKey) || "{}");
+      if (stored && typeof stored === "object" && !Array.isArray(stored)) state = stored;
+    } catch {
+      state = {};
+    }
+    for (const group of groups) {
+      if (state[group.dataset.navGroup] === true) group.open = true;
+    }
+    for (const group of groups) {
+      group.addEventListener("toggle", () => {
+        state[group.dataset.navGroup] = group.open;
+        try {
+          sessionStorage.setItem(navigationStateKey, JSON.stringify(state));
+        } catch {
+          // Keep the in-memory state when storage is unavailable.
+        }
+      });
+    }
   }
 
   function ensureHeadingIds() {
@@ -419,6 +445,7 @@
   async function main() {
     const closeDrawer = initDrawers();
     initProgress();
+    initNavigationState();
     try {
       await loadData();
     } catch (error) {
