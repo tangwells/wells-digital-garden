@@ -175,6 +175,50 @@
     }
   }
 
+  function highlightFootnoteReturn(target) {
+    const block =
+      target.closest("p, li, blockquote, td, h2, h3, h4") ||
+      target.closest("#article-content");
+    if (!block) return;
+    const targetRect = target.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(block);
+    const lineRect =
+      [...range.getClientRects()].find(
+        (rect) => targetRect.top < rect.bottom && targetRect.bottom > rect.top
+      ) || targetRect;
+    document.querySelector(".footnote-return-highlight")?.remove();
+    const highlight = document.createElement("span");
+    highlight.className = "footnote-return-highlight";
+    highlight.setAttribute("aria-hidden", "true");
+    Object.assign(highlight.style, {
+      left: `${lineRect.left + window.scrollX - 3}px`,
+      top: `${lineRect.top + window.scrollY - 2}px`,
+      width: `${lineRect.width + 6}px`,
+      height: `${lineRect.height + 4}px`
+    });
+    document.body.append(highlight);
+    window.setTimeout(() => highlight.remove(), 2800);
+  }
+
+  function initFootnoteReturns() {
+    document.querySelectorAll(".footnote-backref").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const id = decodeURIComponent(link.hash.slice(1));
+        const target = document.getElementById(id);
+        if (!target) return;
+        event.preventDefault();
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({
+          block: "center",
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+        highlightFootnoteReturn(target);
+        history.replaceState(null, "", link.hash);
+      });
+    });
+  }
+
   function initProgress() {
     const bar = document.querySelector(".reading-progress span");
     if (!bar) return;
@@ -492,6 +536,7 @@
     }
     initSearch(closeDrawer);
     initArticleAnchors();
+    initFootnoteReturns();
     initGraph();
   }
 
