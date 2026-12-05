@@ -982,10 +982,36 @@ kbd {
   fill: var(--accent);
 }
 
+.graph-frame .graph-domain-shape,
+.graph-modal-card .graph-domain-shape {
+  fill: var(--moss);
+  stroke: var(--surface-solid);
+  stroke-width: 1.5;
+}
+
+.graph-frame .graph-domain:hover .graph-domain-shape,
+.graph-modal-card .graph-domain:hover .graph-domain-shape {
+  fill: var(--accent);
+}
+
+.graph-frame .graph-domain .graph-domain-label,
+.graph-modal-card .graph-domain .graph-domain-label {
+  fill: var(--surface-solid);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+}
+
 .graph-frame .graph-link,
 .graph-modal-card .graph-link {
   stroke: rgba(98, 94, 85, 0.28);
   stroke-width: 0.8;
+}
+
+.graph-frame .graph-domain-link,
+.graph-modal-card .graph-domain-link {
+  stroke: rgba(85, 107, 85, 0.3);
+  stroke-dasharray: 3 4;
 }
 
 .graph-empty {

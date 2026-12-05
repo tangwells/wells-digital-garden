@@ -280,7 +280,11 @@
       );
       this.nodes = [...nodeMap.values()];
       this.links = links
-        .map((link) => ({ source: nodeMap.get(link.source), target: nodeMap.get(link.target) }))
+        .map((link) => ({
+          ...link,
+          source: nodeMap.get(link.source),
+          target: nodeMap.get(link.target)
+        }))
         .filter((link) => link.source && link.target);
       this.simulate();
       this.draw(centerId);
@@ -337,7 +341,10 @@
       this.nodesLayer.replaceChildren();
       for (const link of this.links) {
         const line = document.createElementNS(ns, "line");
-        line.setAttribute("class", "graph-link");
+        line.setAttribute(
+          "class",
+          link.kind === "domain" ? "graph-link graph-domain-link" : "graph-link"
+        );
         line.setAttribute("x1", link.source.x);
         line.setAttribute("y1", link.source.y);
         line.setAttribute("x2", link.target.x);
@@ -345,12 +352,35 @@
         this.linksLayer.append(line);
       }
       for (const node of this.nodes) {
+        const isDomain = node.kind === "domain";
         const group = document.createElementNS(ns, "g");
         group.setAttribute(
           "class",
-          `graph-node${node.id === centerId ? " current" : ""}`
+          `graph-node${isDomain ? " graph-domain" : ""}${node.id === centerId ? " current" : ""}`
         );
         group.setAttribute("transform", `translate(${node.x} ${node.y})`);
+        if (isDomain) {
+          const domainLabel = `${node.title} · ${node.count}`;
+          const width = Math.max(78, 26 + Array.from(domainLabel).length * 9);
+          const height = 26;
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("class", "graph-domain-shape");
+          rect.setAttribute("x", -width / 2);
+          rect.setAttribute("y", -height / 2);
+          rect.setAttribute("width", width);
+          rect.setAttribute("height", height);
+          rect.setAttribute("rx", 8);
+          const text = document.createElementNS(ns, "text");
+          text.setAttribute("class", "graph-domain-label");
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("dominant-baseline", "middle");
+          text.textContent = domainLabel;
+          group.setAttribute("role", "img");
+          group.setAttribute("aria-label", `${node.title}，${node.count} 篇公开笔记`);
+          group.append(rect, text);
+          this.nodesLayer.append(group);
+          continue;
+        }
         group.setAttribute("role", "link");
         group.setAttribute("tabindex", "0");
         group.setAttribute("aria-label", node.title);
@@ -379,15 +409,29 @@
     }
 
     setMode(mode) {
-      const allNodes = data.posts.map((post) => ({
+      const postNodes = data.posts.map((post) => ({
         id: post.id,
         title: post.title,
         url: post.url,
         degree: data.edges.filter((edge) => edge.source === post.id || edge.target === post.id).length
       }));
       if (mode === "global" || !currentId) {
-        this.setGraph(allNodes, data.edges, currentId);
-        return allNodes.length;
+        const domainNodes = data.navigation.domains.map((group) => ({
+          id: `area:${group.tag}`,
+          title: group.name,
+          count: group.posts.length,
+          kind: "domain"
+        }));
+        const domainEdges = data.navigation.domains.flatMap((group) =>
+          group.posts.map((post) => ({
+            source: `area:${group.tag}`,
+            target: post.id,
+            kind: "domain"
+          }))
+        );
+        const globalNodes = [...postNodes, ...domainNodes];
+        this.setGraph(globalNodes, [...data.edges, ...domainEdges], currentId);
+        return globalNodes.length;
       }
       const neighborIds = new Set([currentId]);
       const localLinks = data.edges.filter((edge) => {
@@ -398,7 +442,7 @@
         }
         return false;
       });
-      const localNodes = allNodes.filter((node) => neighborIds.has(node.id));
+      const localNodes = postNodes.filter((node) => neighborIds.has(node.id));
       this.setGraph(localNodes, localLinks, currentId);
       return localNodes.length;
     }
