@@ -781,7 +781,7 @@ kbd {
   padding-top: 1.2em;
   color: var(--ink-soft);
   border-top: 1px solid var(--line);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.75;
 }
 
