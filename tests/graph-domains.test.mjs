@@ -20,3 +20,9 @@ test("adds domain aggregates to the global graph only", () => {
   assert.match(setMode, /group\.posts/);
   assert.doesNotMatch(setMode, /data\.navigation\.projects/);
 });
+
+test("renders domain aggregates as circular nodes with hover-only labels", () => {
+  assert.match(siteScript, /circle\.setAttribute\("class", "graph-domain-shape"\)/);
+  assert.match(siteScript, /text\.setAttribute\("class", "graph-label"\)/);
+  assert.doesNotMatch(siteScript, /graph-domain-label/);
+});

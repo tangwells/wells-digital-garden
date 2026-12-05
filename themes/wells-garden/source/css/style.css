@@ -984,22 +984,15 @@ kbd {
 
 .graph-frame .graph-domain-shape,
 .graph-modal-card .graph-domain-shape {
-  fill: var(--moss);
+  fill: var(--accent);
   stroke: var(--surface-solid);
   stroke-width: 1.5;
+  cursor: default;
 }
 
 .graph-frame .graph-domain:hover .graph-domain-shape,
 .graph-modal-card .graph-domain:hover .graph-domain-shape {
-  fill: var(--accent);
-}
-
-.graph-frame .graph-domain .graph-domain-label,
-.graph-modal-card .graph-domain .graph-domain-label {
-  fill: var(--surface-solid);
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 700;
+  fill: #7e3c27;
 }
 
 .graph-frame .graph-link,

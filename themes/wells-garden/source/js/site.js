@@ -361,23 +361,17 @@
         group.setAttribute("transform", `translate(${node.x} ${node.y})`);
         if (isDomain) {
           const domainLabel = `${node.title} · ${node.count}`;
-          const width = Math.max(78, 26 + Array.from(domainLabel).length * 9);
-          const height = 26;
-          const rect = document.createElementNS(ns, "rect");
-          rect.setAttribute("class", "graph-domain-shape");
-          rect.setAttribute("x", -width / 2);
-          rect.setAttribute("y", -height / 2);
-          rect.setAttribute("width", width);
-          rect.setAttribute("height", height);
-          rect.setAttribute("rx", 8);
+          const circle = document.createElementNS(ns, "circle");
+          circle.setAttribute("class", "graph-domain-shape");
+          circle.setAttribute("r", 7);
           const text = document.createElementNS(ns, "text");
-          text.setAttribute("class", "graph-domain-label");
-          text.setAttribute("text-anchor", "middle");
-          text.setAttribute("dominant-baseline", "middle");
+          text.setAttribute("class", "graph-label");
+          text.setAttribute("x", 8);
+          text.setAttribute("y", 2);
           text.textContent = domainLabel;
           group.setAttribute("role", "img");
           group.setAttribute("aria-label", `${node.title}，${node.count} 篇公开笔记`);
-          group.append(rect, text);
+          group.append(circle, text);
           this.nodesLayer.append(group);
           continue;
         }
