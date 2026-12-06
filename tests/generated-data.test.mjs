@@ -20,14 +20,24 @@ test("keeps generated graph data deterministic and internally valid", () => {
     assert.ok(postIds.has(edge.source), `unknown edge source: ${edge.source}`);
     assert.ok(postIds.has(edge.target), `unknown edge target: ${edge.target}`);
   }
-  assert.deepEqual(
-    payload.navigation.domains.map((domain) => [domain.name, domain.posts.length]),
-    [
-      ["工作研究", 4],
-      ["人工智能", 7],
-      ["设施规划", 3],
-      ["生产系统与仿真", 1],
-      ["知识管理", 2]
-    ]
-  );
+  assert.ok(payload.posts.length > 0, "expected at least one exported post");
+  assert.ok(payload.navigation.domains.length > 0, "expected at least one domain group");
+
+  const expectedByTag = new Map();
+  for (const post of payload.posts) {
+    for (const tag of post.tags || []) {
+      if (!tag.startsWith("Area/")) continue;
+      if (!expectedByTag.has(tag)) expectedByTag.set(tag, []);
+      expectedByTag.get(tag).push({ id: post.id, title: post.title, url: post.url });
+    }
+  }
+  const expectedDomains = [...expectedByTag.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, "zh-CN"))
+    .map(([tag, posts]) => ({
+      name: tag.slice("Area/".length),
+      tag,
+      posts: posts.sort((a, b) => a.title.localeCompare(b.title, "zh-CN"))
+    }));
+
+  assert.deepEqual(payload.navigation.domains, expectedDomains);
 });
