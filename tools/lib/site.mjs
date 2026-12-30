@@ -5,6 +5,30 @@ import matter from "gray-matter";
 const PUBLISH_KEY = "publish";
 const STATUS_TAGS = new Set(["doing", "done", "cancel", "canceled", "cancelled"]);
 const NAV_PREFIXES = ["Area/", "Project/"];
+const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg"]);
+
+export function isImageTarget(target) {
+  const cleaned = String(target ?? "")
+    .trim()
+    .replace(/^<|>$/g, "")
+    .split(/[?#]/)[0]
+    .trim();
+  return IMAGE_EXTENSIONS.has(path.extname(cleaned).toLowerCase());
+}
+
+function formatMarkdownImage(alt, destination) {
+  const trimmed = String(destination ?? "").trim();
+  if (!trimmed) return "";
+  if (/^!\[[^\]]*\]\([^)]+\)$/.test(trimmed)) return trimmed;
+  return `![${alt}](${trimmed})`;
+}
+
+function extractMarkdownImageUrl(value) {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed) return "";
+  const match = trimmed.match(/^!\[[^\]]*\]\(([^)]+)\)$/);
+  return match ? match[1].trim() : trimmed;
+}
 
 export function normalizeTag(tag) {
   return String(tag ?? "")
@@ -178,14 +202,30 @@ export function transformMarkdown({
   output = output.replace(/marginnote4app:\/\/[^\s)>\]]+/gi, "");
   output = output.replace(/%%[\s\S]*?%%/g, "");
 
+  const protectedEmbeds = new Map();
+  let embedIndex = 0;
+  const makePlaceholder = () => {
+    let token = `\u0000GARDEN_EMBED_${embedIndex++}\u0000`;
+    while (output.includes(token) || protectedEmbeds.has(token)) {
+      token = `\u0000GARDEN_EMBED_${embedIndex++}\u0000`;
+    }
+    return token;
+  };
+
   output = output.replace(/!\[\[([^\]]+)\]\]/g, (full, value) => {
     const parsed = parseWikiTarget(value);
+    const alt = parsed.label || parsed.basename;
+    if (!isImageTarget(parsed.target)) return alt;
     const result = prepareAttachment?.({
       target: parsed.target,
-      alt: parsed.label || parsed.basename,
+      alt,
       sourceDir
     });
-    return result || parsed.label || parsed.basename;
+    const markdownImage = formatMarkdownImage(alt, result);
+    if (!markdownImage) return alt;
+    const placeholder = makePlaceholder();
+    protectedEmbeds.set(placeholder, markdownImage);
+    return placeholder;
   });
 
   output = output.replace(/(?<!!)\[\[([^\]]+)\]\]/g, (full, value) => {
@@ -198,15 +238,29 @@ export function transformMarkdown({
   });
 
   output = output.replace(/(!?)\[([^\]]*)\]\(([^)]+)\)/g, (full, bang, label, destination) => {
-    if (/^(?:https?:|mailto:|data:|#)/i.test(destination)) return full;
-    if (destination.startsWith("marginnote4app://")) return label;
+    const unwrappedDest = String(destination ?? "")
+      .trim()
+      .replace(/^<|>$/g, "")
+      .trim();
+    if (/^(?:https?:|mailto:|data:|#)/i.test(unwrappedDest)) return full;
+    if (/^marginnote4app:\/\//i.test(unwrappedDest)) return label;
+    if (!isImageTarget(unwrappedDest)) return full;
     const result = prepareAttachment?.({
-      target: destination,
+      target: unwrappedDest,
       alt: label,
       sourceDir
     });
-    return result ? `![${label}](${result})` : full;
+    if (bang) {
+      const markdownImage = formatMarkdownImage(label, result);
+      return markdownImage || full;
+    }
+    const resolvedUrl = extractMarkdownImageUrl(result);
+    return resolvedUrl ? `[${label}](${resolvedUrl})` : full;
   });
+
+  for (const [placeholder, value] of protectedEmbeds) {
+    output = output.replace(placeholder, () => value);
+  }
 
   const footnoteDefinitions = new Map();
   const footnoteOrder = [];
